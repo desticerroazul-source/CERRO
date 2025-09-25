@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Promociones - Catálogo</title>
+  <style>
+   :root{
+  --bg:#f3f4f6;
+  --card:#ffffff;
+  --primary:#1e3a8a;
+  --secondary:#2c2c2c;
+  --accent:#3b4f99;
+  --text:#1f2937;
+  --muted:#6b7280;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background:var(--bg);
+  color:var(--text);
+  padding:40px;
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  margin-bottom:50px;
+}
+h1{
+  font-size:36px;
+  margin:0;
+  font-weight:800;
+  color:var(--primary);
+}
+p.lead{
+  margin:8px 0 0;
+  color:var(--muted);
+  font-size:18px;
+}
+nav a{
+  text-decoration:none;
+  color:var(--muted);
+  font-weight:600;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr); /* 3 tarjetas por fila en pantallas grandes */
+  gap:28px;
+  justify-items:center;
+}
+@media(max-width:1200px){.grid{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:800px){.grid{grid-template-columns:repeat(1,1fr);} }
+
+/* CARD (Promociones grandes) */
+.card{
+  background:var(--card);
+  border-radius:18px;
+  box-shadow:0 8px 22px rgba(0,0,0,0.08);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  transition:transform .25s ease, box-shadow .25s ease;
+  width:100%;
+  max-width:420px;   /* ancho más grande */
+  min-height:480px;  /* altura mayor */
+}
+.card:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 16px 38px rgba(0,0,0,0.12);
+}
+.thumb{
+  position:relative;
+  width:100%;
+  height:280px;      /* imagen más grande */
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+}
+.thumb img{
+  width:100%;
+  height:100%;
+  object-fit:contain; /* para que no se recorte la oferta */
+  background:white;   /* fondo blanco en promos con texto */
+  transition:transform .3s ease;
+}
+.card:hover .thumb img{transform:scale(1.05);}
+.card-content{
+  padding:18px;
+  text-align:center;
+}
+.title{
+  font-weight:700;
+  font-size:22px;
+  margin-bottom:10px;
+  color:var(--secondary);
+}
+.caption{
+  color:var(--muted);
+  font-size:15px;
+  margin-bottom:15px;
+}
+
+/* BOTÓN */
+.btn{
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:14px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+  font-weight:600;
+  text-decoration:none;
+  transition:all .25s ease;
+  cursor:pointer;
+  margin-top:10px;
+}
+.btn:hover{
+  background:linear-gradient(135deg,var(--secondary),var(--primary));
+  transform:translateY(-3px);
+  box-shadow:0 6px 18px rgba(0,0,0,0.25);
+}
+
+/* FOOTER */
+footer{
+  margin-top:40px;
+  color:var(--muted);
+  font-size:14px;
+  text-align:center;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PROMOCIONES PIQUETE</h1>
+    <p class="lead">DISFRUTA CON RESPONSABILIDAD</p>
+    <nav>
+      <a href="index.html">Volver al inicio</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="grid">
+      <!-- PROMOS -->
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/oferat1.png" alt="Promo I" /></a>
+        <div class="card-content">
+          <div class="title">PROMO I</div>
+          <div class="caption">Descripción breve de este producto.</div>
+          <button class="btn" onclick="agregarCarrito('PROMO I')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/oferat2.png" alt="Promo II" /></a>
+        <div class="card-content">
+          <div class="title">PROMO II</div>
+          <div class="caption">Descripción breve.</div>
+          <button class="btn" onclick="agregarCarrito('PROMO II')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/oferta3.png" alt="Promo III" /></a>
+        <div class="card-content">
+          <div class="title">PROMO III</div>
+          <div class="caption">Descripción breve.</div>
+          <button class="btn" onclick="agregarCarrito('PROMO III')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/oferta4.png" alt="Promo IV" /></a>
+        <div class="card-content">
+          <div class="title">PROMO IV</div>
+          <div class="caption">Descripción breve.</div>
+          <button class="btn" onclick="agregarCarrito('PROMO IV')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/oferta5.png" alt="Promo V" /></a>
+        <div class="card-content">
+          <div class="title">PROMO V</div>
+          <div class="caption">Descripción breve.</div>
+          <button class="btn" onclick="agregarCarrito('PROMO V')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/oferta6.png" alt="Promo VI" /></a>
+        <div class="card-content">
+          <div class="title">PROMO VI</div>
+          <div class="caption">Descripción breve.</div>
+          <button class="btn" onclick="agregarCarrito('PROMO VI')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/oferta7.png" alt="Promo VII" /></a>
+        <div class="card-content">
+          <div class="title">PROMO VII</div>
+          <div class="caption">Descripción breve.</div>
+          <button class="btn" onclick="agregarCarrito('PROMO VII')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/oferta9.png" alt="Promo VIII" /></a>
+        <div class="card-content">
+          <div class="title">PROMO VIII</div>
+          <div class="caption">Descripción breve.</div>
+          <button class="btn" onclick="agregarCarrito('PROMO VIII')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/oferta8.png" alt="Promo IX" /></a>
+        <div class="card-content">
+          <div class="title">PROMO IX</div>
+          <div class="caption">Descripción breve.</div>
+          <button class="btn" onclick="agregarCarrito('PROMO IX')">Agregar al carrito</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> DESTILERIA CERRO AZUL • Practicante Valladares
+  </footer>
+
+  <script>
+    localStorage.setItem("ingresoPermitido","true");
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Recuperar carrito desde localStorage
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    // Función para agregar productos al carrito
+    function agregarCarrito(producto){
+      carrito.push(producto);
+      localStorage.setItem("carrito", JSON.stringify(carrito));
+      alert(producto + " agregado al carrito ✅");
+    }
+  </script>
+</body>
+</html>

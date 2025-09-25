@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tienda - Página Principal</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+:root{
+  --bg: #f5f7fb;
+  --text: #1e293b;
+  --white: #fff;
+  --shadow: 0 5px 15px rgba(0,0,0,0.08);
+  --radius: 18px;
+  --transition: all 0.25s ease;
+  --btn-color: #242977; /* botones grises metálicos */
+}
+
+/* ---- General ---- */
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  padding:0;
+}
+
+/* ---- Overlay de validación ---- */
+#overlay{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+#overlay .form-box{
+  background:var(--white);
+  padding:30px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  max-width:400px;
+  width:90%;
+  text-align:center;
+}
+
+#overlay h2{color:var(--btn-color);margin-bottom:15px;}
+#overlay label{display:block;margin-top:10px;font-weight:600;}
+#overlay select, #overlay input{
+  width:100%;
+  padding:8px;
+  margin-top:5px;
+  border:1px solid #ccc;
+  border-radius:var(--radius);
+}
+#overlay button{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:var(--radius);
+  background: linear-gradient(135deg,var(--btn-color),#666666);
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+  transition:var(--transition);
+}
+#overlay button:hover{filter:brightness(1.1);}
+#horarios{margin-top:20px;font-size:14px;color:var(--text);}
+
+/* ---- Header con imagen ---- */
+header{
+  position: relative;
+  text-align: center;
+  color: white;
+  background: url('IMG/tanques.jpg') no-repeat center center/cover; 
+  padding: 100px 20px 120px; 
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: var(--shadow);
+}
+header img{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid white;
+}
+header h1{margin:15px 0 5px;font-size:2.5rem;}
+header .lead{font-weight:400; font-size:1.2rem;}
+
+/* ---- Grid de tarjetas ---- */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+  gap:20px;
+  padding:40px 20px;
+}
+
+.card{
+  background:var(--white);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  transition:var(--transition);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+.card:hover{transform:translateY(-5px);}
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:contain;
+  background:#f9fafc;
+}
+.card-content{
+  padding:20px;
+}
+.card .title{
+  font-weight:600;
+  margin-bottom:10px;
+  font-size:1.2rem;
+}
+.card .btn{
+  display:inline-block;
+  padding:10px 20px;
+  border-radius:var(--radius);
+  background: linear-gradient(135deg, var(--btn-color), #666666);
+  color:#fff;
+  font-weight:600;
+  text-decoration:none;
+  transition:var(--transition);
+}
+.card .btn:hover{filter:brightness(1.1);}
+
+/* ---- Carrito ---- */
+#carrito{
+  background:var(--white);
+  margin:20px auto;
+  padding:15px 20px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  text-align:center;
+  max-width:600px;
+}
+#carrito h2{margin-bottom:10px;}
+#carrito ul{
+  list-style:none;
+  padding:0;
+  margin:10px 0;
+  text-align:center;
+}
+#carrito li{
+  padding:5px 0;
+  border-bottom:1px solid #eee;
+  display:inline-block;
+  width:100%;
+}
+#carrito .btn{
+  margin:5px;
+  padding:10px 20px;
+  border:none;
+  border-radius:var(--radius);
+  background: linear-gradient(135deg,var(--btn-color), #666666);
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+  transition:var(--transition);
+}
+#carrito .btn:hover{filter:brightness(1.1);}
+
+/* ---- Footer ---- */
+footer{
+  text-align:center;
+  padding:20px;
+  margin-top:40px;
+  background:#3d3e41;
+  color:white;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+</style>
+</head>
+<body>
+
+<!-- Overlay de validación -->
+<div id="overlay">
+  <div class="form-box">
+    <h2>Verificación de Acceso</h2>
+    <p>Por favor ingresa tu fecha de nacimiento:</p>
+    <label>Día: <input type="number" id="dia" min="1" max="31"></label>
+    <label>Mes: <input type="number" id="mes" min="1" max="12"></label>
+    <label>Año: <input type="number" id="anio" min="1900" max="2100"></label>
+
+    <label>Selecciona tu departamento:</label>
+    <select id="departamento">
+      <option value="">-- Selecciona --</option>
+      <option>Atlántida</option>
+      <option>Choluteca</option>
+      <option>Colón</option>
+      <option>Comayagua</option>
+      <option>Copán</option>
+      <option>Cortés</option>
+      <option>El Paraíso</option>
+      <option>Francisco Morazán</option>
+      <option>Gracias a Dios</option>
+      <option>Intibucá</option>
+      <option>Islas de la Bahía</option>
+      <option>La Paz</option>
+      <option>Lempira</option>
+      <option>Ocotepeque</option>
+      <option>Olancho</option>
+      <option>Santa Bárbara</option>
+      <option>Valle</option>
+      <option>Yoro</option>
+    </select>
+
+    <button id="validarBtn">Entrar</button>
+
+    <div id="horarios">
+      <strong>Horarios de Atención:</strong><br>
+      Lunes a Viernes: 7:00 AM - 5:00 PM<br>
+      Sábado y Domingo: Cerrado
+    </div>
+  </div>
+</div>
+
+<header>
+  <img src="IMG/logocerro.png" alt="logo">
+  <h1>DESTILERIA CERRO AZUL</h1>
+  <p class="lead">PRODUCTOS DISPONIBLES</p>
+</header>
+
+<main>
+  <section class="grid">
+    <article class="card">
+      <a href="piquete.html"><img src="IMG/PIQUETE.png" alt="Piquete" /></a>
+      <div class="card-content">
+        <div class="title">PIQUETE</div>
+        <a class="btn" href="piquete.html">Ver producto</a>
+      </div>
+    </article>
+    <article class="card">
+      <a href="sabroson.html"><img src="IMG/SABROSON.png" alt="Sabroson" /></a>
+      <div class="card-content">
+        <div class="title">SABROSON</div>
+        <a class="btn" href="sabroson.html">Ver producto</a>
+      </div>
+    </article>
+    <article class="card">
+      <a href="gran.html"><img src="IMG/LOGOGRAN.png" alt="Gran Caribe" /></a>
+      <div class="card-content">
+        <div class="title">GRAN CARIBE</div>
+        <a class="btn" href="gran.html">Ver producto</a>
+      </div>
+    </article>
+    <article class="card">
+      <a href="masdrovia.html"><img src="IMG/logomasdrovia.png" alt="Masdrovia" /></a>
+      <div class="card-content">
+        <div class="title">MASDROVIA</div>
+        <a class="btn" href="masdrovia.html">Ver producto</a>
+      </div>
+    </article>
+    <article class="card">
+      <a href="island.html"><img src="IMG/logonectar.png" alt="Island Nectar" /></a>
+      <div class="card-content">
+        <div class="title">ISLAND NECTAR</div>
+        <a class="btn" href="island.html">Ver producto</a>
+      </div>
+    </article>
+    <article class="card">
+      <a href="promocionespiquete.html"><img src="IMG/promo1.png" alt="Promociones" /></a>
+      <div class="card-content">
+        <div class="title">PROMOCIONES</div>
+        <a class="btn" href="promocionespiquete.html">Ver producto</a>
+      </div>
+    </article>
+  </section>
+
+  <section id="carrito">
+    <h2>🛒 Carrito de productos seleccionados</h2>
+    <h4>Realiza tu pedido y espera tu factura en menos de 48 horas recibiras tu producto</h4>
+    <ul id="listaCarrito"></ul>
+    <button id="enviarBtn" class="btn">Enviar pedido a WhatsApp</button>
+    <button id="limpiarBtn" class="btn">Limpiar carrito</button>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> DESTILERIA CERRO AZUL • Practicante Valladares
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mostrar overlay solo si no ha ingresado
+  const overlay = document.getElementById("overlay");
+  if(localStorage.getItem("ingresoPermitido") === "true"){
+    overlay.style.display = "none";
+  }
+
+  // Carrito
+  let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+  const listaCarrito = document.getElementById('listaCarrito');
+  const enviarBtn = document.getElementById('enviarBtn');
+  const limpiarBtn = document.getElementById('limpiarBtn');
+
+  function mostrarCarrito() {
+    listaCarrito.innerHTML = "";
+    carrito.forEach((p, i) => {
+      const li = document.createElement("li");
+      li.textContent = (i + 1) + ". " + p;
+      listaCarrito.appendChild(li);
+    });
+  }
+  mostrarCarrito();
+
+  enviarBtn.addEventListener("click", () => {
+    if (carrito.length === 0) {
+      alert("El carrito está vacío.");
+      return;
+    }
+    const mensaje = "Hola, me interesa realizar este pedido:\n\n" + carrito.map((p, i) => (i + 1) + ". " + p).join("\n");
+    const url = "https://wa.me/50433777836?text=" + encodeURIComponent(mensaje);
+    window.open(url, "_blank");
+  });
+
+  limpiarBtn.addEventListener("click", () => {
+    carrito.length = 0;
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    mostrarCarrito();
+  });
+
+  // Validación
+  const validarBtn = document.getElementById("validarBtn");
+  validarBtn.addEventListener("click", () => {
+    const dia = parseInt(document.getElementById("dia").value);
+    const mes = parseInt(document.getElementById("mes").value);
+    const anio = parseInt(document.getElementById("anio").value);
+    const depto = document.getElementById("departamento").value;
+
+    if(!dia || !mes || !anio || !depto){
+      alert("Por favor completa todos los datos.");
+      return;
+    }
+
+    const hoy = new Date();
+    const fechaNac = new Date(anio, mes-1, dia);
+    let edad = hoy.getFullYear() - fechaNac.getFullYear();
+    if(hoy.getMonth() < fechaNac.getMonth() || (hoy.getMonth() === fechaNac.getMonth() && hoy.getDate() < fechaNac.getDate())){
+      edad--;
+    }
+
+    if(edad >= 21){
+      localStorage.setItem("ingresoPermitido", "true");
+      overlay.style.display = "none";
+    } else {
+      alert("Lo sentimos, debes ser mayor de 21 años para ingresar.");
+    }
+  });
+
+});
+</script>
+
+</body>
+</html>

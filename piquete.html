@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PIQUETE - Catálogo</title>
+  <style>
+    :root{
+      --bg:#f3f4f6;
+      --card:#ffffff;
+      --primary:#1e3a8a;
+      --secondary:#2c2c2c;
+      --accent:#3b4f99;
+      --text:#1f2937;
+      --muted:#6b7280;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:var(--bg);
+      color:var(--text);
+      padding:40px;
+    }
+
+    header{text-align:center;margin-bottom:50px;}
+    h1{font-size:36px;margin:0;font-weight:800;color:var(--primary);}
+    p.lead{margin:8px 0 0;color:var(--muted);font-size:18px;}
+    nav a{text-decoration:none;color:var(--muted);font-weight:600;}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:28px;
+      justify-items:center;
+    }
+    @media(max-width:1200px){.grid{grid-template-columns:repeat(3,1fr);}}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:600px){.grid{grid-template-columns:repeat(1,1fr);}}
+
+    .card{
+      background:var(--card);
+      border-radius:18px;
+      box-shadow:0 8px 22px rgba(0,0,0,0.08);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      transition:transform .25s ease, box-shadow .25s ease;
+      width:100%;
+      max-width:260px;
+    }
+    .card:hover{
+      transform:translateY(-8px) scale(1.02);
+      box-shadow:0 16px 38px rgba(0,0,0,0.12);
+    }
+    .thumb{
+      position:relative;
+      width:100%;
+      padding-top:140%;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+    }
+    .thumb img{
+      position:absolute; top:0; left:0; width:100%; height:100%;
+      object-fit:cover;
+      border-top-left-radius:18px; border-top-right-radius:18px;
+      transition:transform .3s ease;
+    }
+    .card:hover .thumb img{transform:scale(1.05);}
+    .card-content{padding:18px;text-align:center;}
+    .title{font-weight:700;font-size:20px;margin-bottom:10px;color:var(--secondary);}
+    .caption{color:var(--muted);font-size:14px;margin-bottom:15px;}
+    .btn{
+      display:inline-block;padding:10px 20px;border-radius:14px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:white;font-weight:600;text-decoration:none;transition:all .25s ease;
+      cursor:pointer;margin-top:10px;
+    }
+    .btn:hover{
+      background:linear-gradient(135deg,var(--secondary),var(--primary));
+      transform:translateY(-3px);
+      box-shadow:0 6px 18px rgba(0,0,0,0.25);
+    }
+
+    footer{margin-top:40px;color:var(--muted);font-size:14px;text-align:center;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PIQUETE</h1>
+    <p class="lead">DISFRUTA CON RESPONSABILIDAD</p>
+    <nav>
+      <a href="index.html">Volver al inicio</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="grid">
+      <!-- PRODUCTOS COMPLETOS CON BOTÓN -->
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/PIQUETE1.png" alt="PIQUETE DE LIMON" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE LIMON 750ml</div>
+          <div class="caption">Licor saborizado de limon 17°, Ideal para cocteles.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE LIMON 750ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/PIQUETE2.png" alt="PIQUETE DE PIÑA" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE PIÑA 750ml</div>
+          <div class="caption">Licor saborizado de piña 17°, Ideal para cocteles.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE PIÑA 750ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/PIQ3.png" alt="PIQUETE DE HORCHATA" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE HORCHATA 750ml</div>
+          <div class="caption">Licor nostálgico 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE HORCHATA 750ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/PIQ4.png" alt="PIQUETE DE MORA" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE MORA 750ml</div>
+          <div class="caption">Licor saborizado de mora 17°, Ideal para cocteles.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE MORA 750ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/PIQ5.png" alt="PIQUETE DE LYCHEE" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE LYCHEE 750ml</div>
+          <div class="caption">Licor saborizado de lychee 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE LYCHEE 750ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/PIQ6.png" alt="PIQUETE DE TAMARINDO" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE TAMARINDO 750ml</div>
+          <div class="caption">Licor saborizado de tamarindo 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE TAMARINDO 750ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/PIQ7.png" alt="PIQUETE DE COCO" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE COCO 750ml</div>
+          <div class="caption">Licor saborizado de coco 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE COCO 750ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/PIQ8.png" alt="PIQUETE DE GUIFFITY" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE GUIFFITY 750ml</div>
+          <div class="caption">Licor nostálgico 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE GUIFFITY 750ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/piq9.png" alt="PIQUETE DE CAFE" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE CAFE 750ml</div>
+          <div class="caption">Licor saborizado de café 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE CAFE 750ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/piq10.png" alt="PIQUETE DE AMARETO" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE AMARETO 750ml</div>
+          <div class="caption">Licor saborizado de amaretto 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE AMARETO 750ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <!-- REPETIR PARA LAS VERSIONES 250ml -->
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que1.jpg" alt="PIQUETE DE LIMON 250ml" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE LIMON 250ml</div>
+          <div class="caption">Licor saborizado de limon 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE LIMON 250ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que2.jpg" alt="PIQUETE DE PIÑA 250ml" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE PIÑA 250ml</div>
+          <div class="caption">Licor saborizado de piña 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE PIÑA 250ml')">Agregar al carrito</button>
+        </div>
+      </article>
+      <!-- PRODUCTOS 250ml -->
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que3.jpg" alt="PIQUETE DE HORCHATA 250ml" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE HORCHATA 250ml</div>
+          <div class="caption">Licor nostálgico 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE HORCHATA 250ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que4.jpg" alt="PIQUETE DE MORA 250ml" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE MORA 250ml</div>
+          <div class="caption">Licor saborizado de mora 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE MORA 250ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que5.jpg" alt="PIQUETE DE LYCHEE 250ml" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE LYCHEE 250ml</div>
+          <div class="caption">Licor saborizado de lychee 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE LYCHEE 250ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que6.jpg" alt="PIQUETE DE TAMARINDO 250ml" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE TAMARINDO 250ml</div>
+          <div class="caption">Licor saborizado de tamarindo 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE TAMARINDO 250ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que7.jpg" alt="PIQUETE DE COCO 250ml" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE COCO 250ml</div>
+          <div class="caption">Licor saborizado de coco 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE COCO 250ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que8.jpg" alt="PIQUETE DE GUIFFITY 250ml" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE GUIFFITY 250ml</div>
+          <div class="caption">Licor nostálgico 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE GUIFFITY 250ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que9.jpg" alt="PIQUETE DE CAFE 250ml" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE CAFE 250ml</div>
+          <div class="caption">Licor saborizado de café 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE CAFE 250ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que10.jpg" alt="PIQUETE DE AMARETO 250ml" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE AMARETO 250ml</div>
+          <div class="caption">Licor saborizado de amaretto 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE AMARETO 250ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <!-- PRODUCTOS 125ml -->
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que12.jpg" alt="PIQUETE DE TAMARINDO 125ml" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE TAMARINDO 125ml</div>
+          <div class="caption">Licor saborizado de tamarindo 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE TAMARINDO 125ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que13.jpg" alt="PIQUETE DE MORA 125ml" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE MORA 125ml</div>
+          <div class="caption">Licor saborizado de mora 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE MORA 125ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que14.jpg" alt="PIQUETE DE PIÑA 125ml" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE PIÑA 125ml</div>
+          <div class="caption">Licor saborizado de piña 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE PIÑA 125ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que16.jpg" alt="PIQUETE DE COCO 125ml" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE DE COCO 125ml</div>
+          <div class="caption">Licor saborizado de coco 17°.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE DE COCO 125ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que11.jpg" alt="PIQUETE AGUARDIENTE 250ml" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE AGUARDIENTE 250ml</div>
+          <div class="caption">Aguardiente 30° de alcohol original de caña de azúcar.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE AGUARDIENTE 250ml')">Agregar al carrito</button>
+        </div>
+
+      </article>
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que15.jpg" alt="PIQUETE AGUARDIENTE 125ml" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE AGUARDIENTE 125ml</div>
+          <div class="caption">Aguardiente 30° de alcohol original de caña de azúcar.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE AGUARDIENTE 125ml')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que17.jpg" alt="PIQUETE AGUARDIENTE 1/2" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE AGUARDIENTE 1/2</div>
+          <div class="caption">Aguardiente 30° de alcohol original de caña de azúcar.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE AGUARDIENTE 1/2')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/que18.png" alt="PIQUETE AGUARDIENTE LITRO" /></a>
+        <div class="card-content">
+          <div class="title">PIQUETE AGUARDIENTE LITRO</div>
+          <div class="caption">Aguardiente 30° de alcohol original de caña de azúcar.</div>
+          <button class="btn" onclick="agregarCarrito('PIQUETE AGUARDIENTE LITRO')">Agregar al carrito</button>
+        </div>
+      </article>
+
+
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> DESTILERIA CERRO AZUL • Practicante Valladares
+  </footer>
+
+  <script>
+    localStorage.setItem("ingresoPermitido","true");
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    function agregarCarrito(producto){
+      carrito.push(producto);
+      localStorage.setItem("carrito", JSON.stringify(carrito));
+      alert(producto + " agregado al carrito ✅");
+    }
+  </script>
+</body>
+</html>
+
+      

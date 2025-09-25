@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MASDROVIA - Catálogo</title>
+  <style>
+   :root{
+      --bg:#f3f4f6;
+      --card:#ffffff;
+      --primary:#1e3a8a;
+      --secondary:#2c2c2c;
+      --accent:#3b4f99;
+      --text:#1f2937;
+      --muted:#6b7280;
+   }
+
+   *{box-sizing:border-box}
+   body{
+      margin:0;
+      font-family:'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:var(--bg);
+      color:var(--text);
+      padding:40px;
+   }
+
+   /* HEADER */
+   header{
+      text-align:center;
+      margin-bottom:50px;
+   }
+   h1{
+      font-size:36px;
+      margin:0;
+      font-weight:800;
+      color:var(--primary);
+   }
+   p.lead{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size:18px;
+   }
+   nav a{
+      text-decoration:none;
+      color:var(--muted);
+      font-weight:600;
+   }
+
+   /* GRID */
+   .grid{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:28px;
+      justify-items:center;
+   }
+   @media(max-width:1200px){.grid{grid-template-columns:repeat(3,1fr);}}
+   @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr);}}
+   @media(max-width:600px){.grid{grid-template-columns:repeat(1,1fr);}}
+
+   /* CARD */
+   .card{
+      background:var(--card);
+      border-radius:18px;
+      box-shadow:0 8px 22px rgba(0,0,0,0.08);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      transition:transform .25s ease, box-shadow .25s ease;
+      width:100%;
+      max-width:260px;
+   }
+   .card:hover{
+      transform:translateY(-8px) scale(1.02);
+      box-shadow:0 16px 38px rgba(0,0,0,0.12);
+   }
+   .thumb{
+      position:relative;
+      width:100%;
+      padding-top:140%;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+   }
+   .thumb img{
+      position:absolute;
+      top:0;left:0;
+      width:100%;height:100%;
+      object-fit:cover;
+      border-top-left-radius:18px;
+      border-top-right-radius:18px;
+      transition:transform .3s ease;
+   }
+   .card:hover .thumb img{transform:scale(1.05);}
+   .card-content{
+      padding:18px;
+      text-align:center;
+   }
+   .title{
+      font-weight:700;
+      font-size:20px;
+      margin-bottom:10px;
+      color:var(--secondary);
+   }
+   .caption{
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:15px;
+   }
+
+   /* BOTÓN */
+   .btn{
+      display:inline-block;
+      padding:10px 20px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:white;
+      font-weight:600;
+      text-decoration:none;
+      transition:all .25s ease;
+      cursor:pointer;
+      margin-top:10px;
+   }
+   .btn:hover{
+      background:linear-gradient(135deg,var(--secondary),var(--primary));
+      transform:translateY(-3px);
+      box-shadow:0 6px 18px rgba(0,0,0,0.25);
+   }
+
+   /* FOOTER */
+   footer{
+      margin-top:40px;
+      color:var(--muted);
+      font-size:14px;
+      text-align:center;
+   }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MASDROVIA</h1>
+    <p class="lead">DISFRUTA CON RESPONSABILIDAD</p>
+    <nav>
+      <a href="index.html">Volver al inicio</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="grid">
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/masdrovia1.png" alt="MASDROVIA DE LIMON" /></a>
+        <div class="card-content">
+          <div class="title">MASDROVIA DE LIMON</div>
+          <div class="caption">Licor saborizado 25°, ideal para cocteles.</div>
+          <button class="btn" onclick="agregarCarrito('MASDROVIA DE LIMON')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/masdrovia2.png" alt="MASDROVIA ORIGINAL" /></a>
+        <div class="card-content">
+          <div class="title">MASDROVIA ORIGINAL</div>
+          <div class="caption">Licor clásico 30°, perfecto para reuniones.</div>
+          <button class="btn" onclick="agregarCarrito('MASDROVIA ORIGINAL')">Agregar al carrito</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#"><img src="IMG/masdrovia3.png" alt="MASDROVIA DE NARANJA" /></a>
+        <div class="card-content">
+          <div class="title">MASDROVIA DE NARANJA</div>
+          <div class="caption">Licor cítrico 25°, refrescante.</div>
+          <button class="btn" onclick="agregarCarrito('MASDROVIA DE NARANJA')">Agregar al carrito</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> DESTILERIA CERRO AZUL • Practicante Valladares
+  </footer>
+
+  <script>
+   localStorage.setItem("ingresoPermitido","true");
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Agregar productos SOLO desde esta página al carrito
+    function agregarCarrito(producto){
+      let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+      carrito.push(producto);
+      localStorage.setItem("carrito", JSON.stringify(carrito));
+      alert(producto + " se agregó al carrito ✅");
+    }
+  </script>
+</body>
+</html>
